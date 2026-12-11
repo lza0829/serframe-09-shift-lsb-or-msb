@@ -3,6 +3,7 @@ set -e
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/data/runs"
 mkdir -p "$OUT"
+. "$ROOT/scripts/eda_env.sh"
 cd "$ROOT"
 iverilog -g2012 -I rtl -o "$OUT/baud.vvp" rtl/baud_gen.v tb/tb_uart_baud.v
 vvp "$OUT/baud.vvp" | tee "$OUT/baud.log"

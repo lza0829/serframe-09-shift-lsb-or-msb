@@ -9,9 +9,12 @@ module tb_uart_loop;
     uart_top dut (
         .clk(clk), .rst_n(rst_n), .tx_start(start), .tx_data(din),
         .use_parity(1'b1), .odd_mode(1'b0), .loopback(1'b1), .ext_line_in(1'b1),
+        .shift_policy_msb(1'b0),
         .line_out(line), .tx_busy(tx_busy), .tx_done(tx_done),
         .rx_data(dout), .rx_busy(rx_busy), .rx_done(rx_done),
-        .frame_err(ferr), .parity_err(perr), .break_seen(brk), .sticky(sticky)
+        .frame_err(ferr), .parity_err(perr), .break_seen(brk), .sticky(sticky),
+        .shift_msb_eff(), .shift_shadow(), .lane_a_shifted(), .lane_b_shifted(),
+        .lane_a_lock(), .lane_b_lock()
     );
 
     initial clk = 0;

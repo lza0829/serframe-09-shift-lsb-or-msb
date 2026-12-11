@@ -3,9 +3,10 @@ set -e
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/data/runs"
 mkdir -p "$OUT"
+. "$ROOT/scripts/eda_env.sh"
 cd "$ROOT"
 
-RTL="rtl/baud_gen.v rtl/parity_unit.v rtl/uart_tx.v rtl/uart_rx.v rtl/break_watch.v rtl/mid_pulse.v rtl/sticky_err.v rtl/dual_lane.v rtl/batch_lane.v rtl/uart_top.v"
+RTL="rtl/baud_gen.v rtl/parity_unit.v rtl/uart_tx.v rtl/uart_rx.v rtl/break_watch.v rtl/mid_pulse.v rtl/sticky_err.v rtl/shift_pick.v rtl/dual_lane.v rtl/batch_lane.v rtl/uart_top.v"
 
 yosys -Q -p "
   read_verilog -I rtl $RTL

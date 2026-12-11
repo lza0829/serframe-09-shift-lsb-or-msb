@@ -128,3 +128,89 @@ th { color: var(--pine-deep); font-weight: 700; }
   .topbrand { padding: 1.2rem 1rem 0.8rem; }
   main { padding: 1rem; }
 }
+
+/* 巡检页面：移位次序切换、门禁卡与逐项裁决 */
+.inspect-page .panel-tools { gap: 0.5rem; }
+.btn-copper {
+  background: var(--copper);
+  border-color: var(--copper);
+  color: #2b1f10;
+}
+.policy-switch {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0 0.4rem;
+}
+.policy-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: left;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.6);
+  cursor: pointer;
+}
+.policy-btn.active {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 2px rgba(47, 93, 74, 0.18);
+  background: rgba(47, 93, 74, 0.08);
+}
+.policy-short { font-weight: 700; color: var(--pine-deep); }
+.policy-current {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--pine);
+  color: #f4f8f3;
+}
+.policy-label { font-size: 0.92rem; }
+.policy-desc { font-size: 0.85rem; color: var(--muted); }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0; }
+
+.gate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.gate-card {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.55);
+}
+.gate-ok { border-color: rgba(47, 125, 85, 0.4); }
+.gate-bad { border-color: rgba(163, 59, 44, 0.45); }
+.gate-mark { font-weight: 700; }
+.gate-ok .gate-mark { color: var(--ok); }
+.gate-bad .gate-mark { color: var(--bad); }
+.gate-title { font-weight: 700; font-size: 0.92rem; }
+.gate-detail { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+
+.table-block { margin-top: 1.1rem; }
+.table-title { margin: 0.8rem 0 0.2rem; font-size: 1rem; color: var(--pine-deep); }
+
+.check-scroll { max-height: 420px; overflow: auto; margin-top: 0.5rem; }
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.4rem;
+  padding: 0.3rem 0.2rem;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.86rem;
+}
+.check-mark { font-weight: 700; }
+.check-ok .check-mark { color: var(--ok); }
+.check-bad .check-mark { color: var(--bad); }
+.check-detail { grid-column: 2; color: var(--muted); font-size: 0.8rem; word-break: break-word; }
+.checks-details { margin-top: 1rem; }
+.checks-details summary { cursor: pointer; color: var(--pine-deep); font-weight: 700; }
+.accept-result { margin-top: 1.2rem; }

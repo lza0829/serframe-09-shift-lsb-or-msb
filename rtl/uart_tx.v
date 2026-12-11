@@ -18,6 +18,7 @@ module uart_tx (
     reg        par_lat;
 
     localparam S_IDLE  = 4'd0;
+    localparam S_ARM   = 4'd5; // 已受理发送，等下一个节拍再拉低起位，保证起位满一格
     localparam S_START = 4'd1;
     localparam S_DATA  = 4'd2;
     localparam S_PAR   = 4'd3;
@@ -43,12 +44,17 @@ module uart_tx (
                         par_lat  <= parity_bit;
                         bit_idx  <= 4'd0;
                         busy     <= 1'b1;
-                        line_out <= 1'b0; // 立刻拉低起位，方便接收侧对齐
-                        state    <= S_START;
+                        // 起位不在这里立刻拉低：等下一个节拍沿再开帧，
+                        // 否则起位可能只有 1 个时钟宽，接收侧首个采样拍会误判。
+                        state    <= S_ARM;
                     end
                 end
+                S_ARM: if (tick) begin
+                    line_out <= 1'b0; // 起位对齐到一个整节拍
+                    state    <= S_START;
+                end
                 S_START: if (tick) begin
-                    // 起位持续一个节拍后进入数据位
+                    // 起位满一格后进入数据位，先送出 b0
                     line_out <= shift[0];
                     shift    <= {1'b0, shift[7:1]};
                     bit_idx  <= 4'd1;

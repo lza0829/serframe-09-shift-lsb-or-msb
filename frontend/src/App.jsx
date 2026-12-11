@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
+import Inspect from "./Inspect.jsx";
 
 async function api(path, opts) {
   const res = await fetch(path, {
@@ -24,8 +25,33 @@ const NAV = [
   ["/neighbor", "邻线禁串"],
   ["/synth", "综合晾单"],
   ["/suite", "通关并卷"],
+  ["/inspect", "巡检页面"],
   ["/guide", "入门说明"],
 ];
+
+function DataTable({ table }) {
+  if (!table?.headers) return null;
+  return (
+    <table>
+      <thead>
+        <tr>
+          {table.headers.map((h) => (
+            <th key={h}>{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {(table.rows || []).map((row, i) => (
+          <tr key={i}>
+            {row.map((cell, j) => (
+              <td key={j}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 function Panel({ title, data, err, busy, onRefresh, extra }) {
   return (
@@ -51,26 +77,14 @@ function Panel({ title, data, err, busy, onRefresh, extra }) {
         </ol>
       )}
       {data?.report && <pre className="memo">{data.report}</pre>}
-      {data?.table?.headers && (
-        <table>
-          <thead>
-            <tr>
-              {data.table.headers.map((h) => (
-                <th key={h}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {(data.table.rows || []).map((row, i) => (
-              <tr key={i}>
-                {row.map((cell, j) => (
-                  <td key={j}>{cell}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      {data?.table?.headers && <DataTable table={data.table} />}
+      {Array.isArray(data?.tables) &&
+        data.tables.map((t, i) => (
+          <div className="table-block" key={i}>
+            {t.title && <h3 className="table-title">{t.title}</h3>}
+            <DataTable table={t} />
+          </div>
+        ))}
     </section>
   );
 }
@@ -172,6 +186,7 @@ export default function App() {
           path="/suite"
           element={<Page title="通关并卷" path="/api/suite" method="POST" runLabel="跑通关" />}
         />
+        <Route path="/inspect" element={<Inspect />} />
         <Route path="/guide" element={<Page title="入门说明" path="/api/guide" />} />
       </Routes>
     </Shell>

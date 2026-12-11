@@ -7,8 +7,10 @@ dense_tick
 sparse_tick
 break_short
 break_long
-half_frame_cut
-stop_bit_glitch
+shift_fork_a
+shift_fork_b
+shift_fork_c
+shift_sym
 start_bit_bounce
 loop_multi_bytes
 rx_only_idle
